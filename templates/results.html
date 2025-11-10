@@ -1,0 +1,156 @@
+<!-- templates/results.html -->
+<!doctype html>
+<html>
+<head>
+  <title>Recipe Recommendations</title>
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    /* === Pastel Theme Styling === */
+
+    body {
+      background: linear-gradient(135deg, #5fae9d, #D9EAFD);
+      font-family: 'Poppins', sans-serif;
+      color: #2F3E46;
+      margin: 0;
+      padding: 0;
+    }
+
+    h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      color: #0b0b0b;
+    }
+
+    .card {
+      background-color: #5fae9d;
+      border: 3px solid #335c53;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(69, 123, 157, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(69, 123, 157, 0.25);
+      border-color: #85b4ab;
+    }
+
+    .card-body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #FFFFFF;
+      padding: 20px;
+    }
+
+    .card-title {
+      color: #1D3557;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .instructions {
+      font-size: 0.9rem;
+      color: #3A4A57;
+    }
+
+    strong {
+      color: #1D3557;
+    }
+
+    .btn-outline-primary {
+      color: #1D3557;
+      border-color: #76C7C0;
+      transition: 0.3s;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #76C7C0;
+      color: white;
+      border-color: #76C7C0;
+    }
+
+    .btn-secondary {
+      background-color: white;
+      border: 2px solid #335c53;
+      color: #1D3557;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #76C7C0;
+      color: #fff;
+      transform: scale(1.03);
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    /* Pastel scrollbar (optional aesthetic touch) */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #A8DADC;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #76C7C0;
+    }
+
+  </style>
+</head>
+
+<body class="p-4">
+  <div class="container">
+    <h3 class="mb-4">Recommended Recipes {% if health_sel %} ({{ health_sel }}) {% endif %}</h3>
+    <div class="row">
+      {% for r in recipes %}
+      <div class="col-md-4 mb-4">
+        <div class="card">
+
+          <div class="card-body">
+            <h5 class="card-title">
+              {{ r.get('TranslatedRecipeName') or r.get('RecipeName') }}
+            </h5>
+
+            <p><strong>Ingredients:</strong><br>
+              {{ r.get('TranslatedIngredients') or r.get('Cleaned-Ingredients') }}
+            </p>
+
+            {% if r.get('TranslatedInstructions') %}
+              <p class="instructions">
+                <strong>Instructions:</strong><br>
+                {{ r.get('TranslatedInstructions')[:250] }}
+                {% if r.get('TranslatedInstructions')|length > 250 %}...{% endif %}
+              </p>
+            {% elif r.get('Instructions') %}
+              <p class="instructions">
+                <strong>Instructions:</strong><br>
+                {{ r.get('Instructions')[:250] }}
+                {% if r.get('Instructions')|length > 250 %}...{% endif %}
+              </p>
+            {% endif %}
+
+            {% if r.get('URL') %}
+              <a href="{{ r.get('URL') }}" target="_blank" class="btn btn-sm btn-outline-primary mb-2">
+                View Full Recipe / Watch Video
+              </a>
+            {% endif %}
+
+            <p><strong>Health tags:</strong> {{ r.get('Health_Tags') }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <a href="/" class="btn btn-secondary mt-3">Back</a>
+  </div>
+</body>
+</html>
